@@ -1,0 +1,5 @@
+server.py
+client.py
+requirements.txt
+__pycache__
+*.pyc
