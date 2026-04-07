@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat App - Max Version</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Emoji Picker Element -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.18.1/index.js"></script>
+</head>
+<body>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal active">
+        <div class="modal-content glass">
+            <h2>Welcome</h2>
+            <p>Join the Advanced Platform</p>
+            <input type="text" id="username" placeholder="Your Username" autofocus>
+            <input type="text" id="roomname" placeholder="#general" value="#general">
+            <button id="join-btn">Join Chat</button>
+        </div>
+    </div>
+
+    <!-- Main Chat App -->
+    <div id="app-container" class="container hidden">
+        <!-- Sidebar -->
+        <div class="sidebar glass">
+            <div class="sidebar-header">
+                <h3 id="current-room">#general</h3>
+            </div>
+            <div class="user-list-container">
+                <h4>Online Users</h4>
+                <ul id="user-list"></ul>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header glass">
+                <h3>Chat</h3>
+                <div class="header-actions">
+                    <button class="icon-btn tooltip" id="start-call-btn">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M15 10l5-4v12l-5-4v4H4v-8h11v4z"/></svg>
+                        <span class="tooltiptext">Start 1-on-1 Call</span>
+                    </button>
+                    <span class="status pulse">Live</span>
+                </div>
+            </div>
+            
+            <!-- Video Call Grid (Hidden by default) -->
+            <div id="video-grid" class="video-grid hidden">
+                <div class="video-wrapper">
+                    <video id="local-video" autoplay muted></video>
+                    <span class="video-label">You</span>
+                </div>
+                <div class="video-wrapper">
+                    <video id="remote-video" autoplay></video>
+                    <span class="video-label" id="remote-label">Remote</span>
+                </div>
+                <button id="end-call-btn" class="end-call">End Call</button>
+            </div>
+
+            <div class="chat-feed" id="chat-feed">
+                <!-- Messages injected here -->
+            </div>
+
+            <!-- Emoji Picker & Sticker Modals -->
+            <div id="pickers-container" class="hidden">
+                <emoji-picker id="emoji-picker" class="dark"></emoji-picker>
+                <div id="sticker-picker" class="glass hidden">
+                    <img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif" class="sticker-option" data-url="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif">
+                    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" class="sticker-option" data-url="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+                    <img src="https://media.giphy.com/media/11s7Ke7jcNxCHS/giphy.gif" class="sticker-option" data-url="https://media.giphy.com/media/11s7Ke7jcNxCHS/giphy.gif">
+                </div>
+            </div>
+
+            <div class="input-area glass">
+                <button id="emoji-btn" class="toolbar-btn" title="Emojis">😊</button>
+                <button id="sticker-btn" class="toolbar-btn" title="Stickers">⭐</button>
+                <button id="file-btn" class="toolbar-btn" title="Send a file">📎</button>
+                <input type="file" id="file-input" hidden>
+                
+                <button id="voice-btn" class="toolbar-btn voice" title="Send Voice Message">🎙️</button>
+                <button id="ai-smart-btn" class="toolbar-btn spark" title="AI Suggested Reply">✨</button>
+
+                <input type="text" id="chat-input" placeholder="Message or /ai or /pm...">
+                
+                <button id="send-btn" class="toolbar-btn send"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Incoming Modal -->
+    <div id="incoming-call-modal" class="modal">
+        <div class="modal-content glass">
+            <h2>Incoming Call</h2>
+            <p id="caller-name">Someone is calling you</p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button id="accept-call" style="background:#10b981;">Accept</button>
+                <button id="reject-call" style="background:#ef4444;">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
